@@ -36,6 +36,30 @@ void prtintmatrix(int *matriz, int filas, int columnas) {
     printf("\n");
 }
 
+void bubbleSort(int *arreglo, int tamanio) {
+    
+    int *punt_i, *punt_j, temp;
+    printf("Ordenando el arreglo usando Bubble Sort...\n");
+
+    for (*punt_i = arreglo; punt_i < arreglo + tamanio - 1; punt_i++) {
+    
+        for (punt_j = arreglo; punt_j < arreglo + tamanio - 1 - (punt_i - arreglo); punt_j++) {
+
+            if (*unt_j 
+                // intercambiar
+                temp = *(arreglo + j);
+                *(arreglo + j) = *(arreglo + j + 1);
+                *(arreglo + j + 1) = temp;
+            }
+        }
+    }
+    // imprimir arreglo ordenado
+    printf("Arreglo ordenado:\n");
+    for (i = 0; i < n; i++) {
+        printf("%d ", *(arreglo + i));
+    }
+    printf("\n");
+}
 int main(){
     srand(time(NULL));
     printf("Ejercicio 1 inicializado....\n");
@@ -48,4 +72,7 @@ int main(){
     generador_aleatorio((int*)matriz, filas, columnas, 100);
     //mostrar la matriz generada
     prtintmatrix((int*)matriz, filas, columnas);
+    matrix_arreglo((int*)matriz, arreglo, filas, columnas);
+    //ordenar el arreglo usando bubble sort
+    bubbleSort(arreglo, elementos);
 }
