@@ -1,0 +1,2 @@
+texto de ejemplo para que funcione la funcion correctamente, por lo cual se escribe esto con ciertas puntuaciones para detectar el texto del archivo.
+texto de ejemplo que sera modificado; texto de demostracion, ejemplo.
