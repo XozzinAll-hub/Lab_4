@@ -7,11 +7,10 @@
 //funcion para convertir matriz a arreglo [filas/columnas] -> [filas*columnas] 
 void matrix_arreglo(int *matriz, int *arreglo, int filas, int columnas) {
     int *punteroM = matriz;
-    for (int i = 0; i < filas*columnas; i++) {
-        for (int j = 0; j < columnas; j++) {
-            *(arreglo + i) = *punteroM;
-            punteroM++;
-        }
+    for (int i = 0; i < filas * columnas; i++) {
+        *(arreglo + i) = *punteroM;
+        punteroM++;
+        
     }
 }
 void generador_aleatorio(int *matriz, int filas, int columnas, int maximo) {
@@ -24,7 +23,6 @@ void generador_aleatorio(int *matriz, int filas, int columnas, int maximo) {
 }
 
 void prtintmatrix(int *matriz, int filas, int columnas) {
-    printf("Matriz generada aleatoriamente:\n");
     int *punteroM = matriz;
     for (int i = 0; i < filas; i++) {
         for (int j = 0; j < columnas; j++) {
@@ -41,25 +39,38 @@ void bubbleSort(int *arreglo, int tamanio) {
     int *punt_i, *punt_j, temp;
     printf("Ordenando el arreglo usando Bubble Sort...\n");
 
-    for (*punt_i = arreglo; punt_i < arreglo + tamanio - 1; punt_i++) {
+    for (punt_i = arreglo; punt_i < arreglo + tamanio - 1; punt_i++) {
     
         for (punt_j = arreglo; punt_j < arreglo + tamanio - 1 - (punt_i - arreglo); punt_j++) {
 
-            if (*unt_j 
+            if (*punt_j > *(punt_j + 1)) {
                 // intercambiar
-                temp = *(arreglo + j);
-                *(arreglo + j) = *(arreglo + j + 1);
-                *(arreglo + j + 1) = temp;
+                temp = *punt_j;
+                *punt_j= *(punt_j + 1);
+                *(punt_j + 1) = temp;
             }
         }
     }
-    // imprimir arreglo ordenado
     printf("Arreglo ordenado:\n");
-    for (i = 0; i < n; i++) {
-        printf("%d ", *(arreglo + i));
+    int *punt_temp = arreglo;
+    for (int i = 0; i < tamanio; i++) {
+        printf("%d ", *punt_temp);
+        punt_temp++;
     }
     printf("\n");
 }
+
+void arreglo_matrix(int *arreglo, int *matriz, int filas, int columnas) {
+    int *puntA = arreglo;
+    for (int i = 0; i < filas; i++) {
+        for (int j = 0; j < columnas; j++){
+            *(matriz + i * columnas + j) = *puntA;
+            puntA++;
+        }
+    }
+}
+
+
 int main(){
     srand(time(NULL));
     printf("Ejercicio 1 inicializado....\n");
@@ -71,8 +82,18 @@ int main(){
 
     generador_aleatorio((int*)matriz, filas, columnas, 100);
     //mostrar la matriz generada
+    printf("Matriz generada aleatoriamente:\n");
     prtintmatrix((int*)matriz, filas, columnas);
     matrix_arreglo((int*)matriz, arreglo, filas, columnas);
     //ordenar el arreglo usando bubble sort
-    bubbleSort(arreglo, elementos);
+    bubbleSort(arreglo, elementos); //ya imprime dentro de la funcion
+    printf("\n");
+    // volver a matriz
+    int nueva_matriz[filas][columnas];
+    arreglo_matrix (arreglo, (int*)nueva_matriz, filas, columnas);
+    printf("Matriz despues de ordenar el arreglo:\n");
+    
+    prtintmatrix((int*)nueva_matriz, filas, columnas);
+    
+    return 0;
 }
